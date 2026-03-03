@@ -1,0 +1,11 @@
+# Ignoruj foldery wynikowe
+bin/
+obj/
+x64/
+x86/
+Debug/
+Release/
+
+# Ignoruj pliki użytkownika Visual Studio
+.vs/
+*.user

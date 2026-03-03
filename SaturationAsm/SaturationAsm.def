@@ -1,0 +1,3 @@
+LIBRARY SaturationAsm
+EXPORTS
+   ChangeSaturation
