@@ -1,12 +1,12 @@
-/*
-Temat projektu:     Zmiana nasycenia kolorÛw
+Ôªø/*
+Temat projektu:     Zmiana nasycenia kolor√≥w
 Plik:               UI_App.cpp
-Opis algorytmu:     G≥Ûwna aplikacja okienkowa (GUI) realizujπca interfejs uøytkownika.
+Opis algorytmu:     G≈Ç√≥wna aplikacja okienkowa (GUI) realizujƒÖca interfejs u≈ºytkownika.
                     Odpowiada za:
-                    - Wczytywanie i zapisywanie plikÛw graficznych (GDI+).
-                    - Wyúwietlanie podglπdu "Przed" i "Po".
-                    - Zarzπdzanie wπtkami (std::thread) dla zrÛwnoleglenia obliczeÒ.
-                    - Dynamiczne ≥adowanie bibliotek DLL (ASM/C++) i pomiar czasu.
+                    - Wczytywanie i zapisywanie plik√≥w graficznych (GDI+).
+                    - Wy≈õwietlanie podglƒÖdu "Przed" i "Po".
+                    - ZarzƒÖdzanie wƒÖtkami (std::thread) dla zr√≥wnoleglenia oblicze≈Ñ.
+                    - Dynamiczne ≈Çadowanie bibliotek DLL (ASM/C++) i pomiar czasu.
 */
 
 // Wymuszenie stylu wizualnego Windows
@@ -50,18 +50,18 @@ using namespace Gdiplus;
 
 // Zmienne globalne
 HINSTANCE hInst;                                // Uchwyt instancji aplikacji
-WCHAR szTitle[MAX_LOADSTRING];                  // Tytu≥ paska tytu≥u
-WCHAR szWindowClass[MAX_LOADSTRING];            // Nazwa klasy okna g≥Ûwnego
+WCHAR szTitle[MAX_LOADSTRING];                  // Tytu≈Ç paska tytu≈Çu
+WCHAR szWindowClass[MAX_LOADSTRING];            // Nazwa klasy okna g≈Ç√≥wnego
 
 // Uchwyty do kontrolek GUI
 HWND hBtnLoad, hBtnSave, hBtnProcess, hRbCpp, hRbAsm, hSliderSat, hLabelTime;
 HWND hLabelSatVal, hSliderThread, hLabelThreadVal, hGroupLib;
 HFONT hFontNormal, hFontBold;                   // Czcionki interfejsu
-HBRUSH hBrushBg;                                // PÍdzel t≥a
+HBRUSH hBrushBg;                                // Pƒôdzel t≈Ça
 
 // Zmienne graficzne
 HBITMAP hBitmapOriginal = NULL;                 // Oryginalny obraz (tylko do odczytu)
-HBITMAP hBitmapProcessed = NULL;                // Obraz po przetworzeniu (do wyúwietlania)
+HBITMAP hBitmapProcessed = NULL;                // Obraz po przetworzeniu (do wy≈õwietlania)
 int imgWidth = 0, imgHeight = 0;                // Wymiary obrazu
 std::vector<uint8_t> imgData;                   // Bufor z surowymi bajtami pikseli (RGB)
 
@@ -81,8 +81,8 @@ int GetEncoderClsid(const WCHAR* format, CLSID* pClsid);
 void CreateModernFonts();
 
 // Procedura:    wWinMain
-// Opis:         G≥Ûwny punkt wejúcia aplikacji Win32. Inicjalizuje GDI+, tworzy okno
-//               i uruchamia pÍtlÍ komunikatÛw.
+// Opis:         G≈Ç√≥wny punkt wej≈õcia aplikacji Win32. Inicjalizuje GDI+, tworzy okno
+//               i uruchamia pƒôtlƒô komunikat√≥w.
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrev, _In_ LPWSTR lpCmdLine, _In_ int nCmdShow)
 {
@@ -110,7 +110,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrev, _In_ L
 }
 
 // Procedura:    MyRegisterClass
-// Opis:         Rejestruje klasÍ okna, ustawia ikonÍ, kursor i kolor t≥a.
+// Opis:         Rejestruje klasƒô okna, ustawia ikonƒô, kursor i kolor t≈Ça.
 
 ATOM MyRegisterClass(HINSTANCE hInstance)
 {
@@ -124,7 +124,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_UIAPP));
     wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
 
-    // Ustawienie jasnoszarego t≥a dla okna
+    // Ustawienie jasnoszarego t≈Ça dla okna
     hBrushBg = CreateSolidBrush(RGB(242, 242, 242));
     wcex.hbrBackground = hBrushBg;
 
@@ -135,7 +135,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 }
 
 // Procedura:    InitInstance
-// Opis:         Tworzy i wyúwietla g≥Ûwne okno aplikacji.
+// Opis:         Tworzy i wy≈õwietla g≈Ç√≥wne okno aplikacji.
 
 BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 {
@@ -158,8 +158,8 @@ void CreateModernFonts() {
 }
 
 // Procedura:    WndProc
-// Opis:         G≥Ûwna procedura obs≥ugi komunikatÛw okna. Reaguje na klikniÍcia,
-//               rysowanie (WM_PAINT), zmiany suwakÛw itp.
+// Opis:         G≈Ç√≥wna procedura obs≈Çugi komunikat√≥w okna. Reaguje na klikniƒôcia,
+//               rysowanie (WM_PAINT), zmiany suwak√≥w itp.
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -189,7 +189,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         // KOLUMNA 2: PARAMETRY
 
         // 1. Nasycenie
-        HWND hLabelSat = CreateWindow(L"STATIC", L"Nasycenie KolorÛw (0.0 - 10.0):", WS_CHILD | WS_VISIBLE,
+        HWND hLabelSat = CreateWindow(L"STATIC", L"Nasycenie Kolor√≥w (0.0 - 10.0):", WS_CHILD | WS_VISIBLE,
             220, 20, 250, 20, hWnd, NULL, hInst, NULL);
         SendMessage(hLabelSat, WM_SETFONT, (WPARAM)hFontNormal, TRUE);
 
@@ -199,13 +199,13 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         SendMessage(hSliderSat, TBM_SETRANGE, TRUE, MAKELPARAM(0, 1000));
         SendMessage(hSliderSat, TBM_SETPOS, TRUE, 100);
 
-        // Etykieta wartoúci
+        // Etykieta warto≈õci
         hLabelSatVal = CreateWindow(L"STATIC", L"1.00 x", WS_CHILD | WS_VISIBLE,
             530, 45, 60, 25, hWnd, (HMENU)ID_LABEL_SAT_VAL, hInst, NULL);
         SendMessage(hLabelSatVal, WM_SETFONT, (WPARAM)hFontBold, TRUE);
 
-        // 2. Wπtki
-        HWND hLabelTh = CreateWindow(L"STATIC", L"WielowπtkowoúÊ (1 - 64 rdzenie):", WS_CHILD | WS_VISIBLE,
+        // 2. WƒÖtki
+        HWND hLabelTh = CreateWindow(L"STATIC", L"WielowƒÖtkowo≈õƒá (1 - 64 rdzenie):", WS_CHILD | WS_VISIBLE,
             220, 85, 250, 20, hWnd, NULL, hInst, NULL);
         SendMessage(hLabelTh, WM_SETFONT, (WPARAM)hFontNormal, TRUE);
 
@@ -219,7 +219,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         if (defaultThreads < 1) defaultThreads = 4;
         SendMessage(hSliderThread, TBM_SETPOS, TRUE, defaultThreads);
 
-        // Etykieta wartoúci
+        // Etykieta warto≈õci
         hLabelThreadVal = CreateWindow(L"STATIC", L"4", WS_CHILD | WS_VISIBLE,
             530, 110, 50, 25, hWnd, (HMENU)ID_LABEL_THR_VAL, hInst, NULL);
         SendMessage(hLabelThreadVal, WM_SETFONT, (WPARAM)hFontBold, TRUE);
@@ -230,7 +230,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 
         // KOLUMNA 3: AKCJE
-        hBtnProcess = CreateWindow(L"BUTTON", L"PRZETW”RZ OBRAZ", WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON,
+        hBtnProcess = CreateWindow(L"BUTTON", L"PRZETW√ìRZ OBRAZ", WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON,
             650, 20, 200, 50, hWnd, (HMENU)ID_BTN_PROCESS, hInst, NULL);
         SendMessage(hBtnProcess, WM_SETFONT, (WPARAM)hFontBold, TRUE);
 
@@ -245,7 +245,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     }
     break;
 
-    // Obs≥uga kolorowania kontrolek
+    // Obs≈Çuga kolorowania kontrolek
     case WM_CTLCOLORSTATIC:
     {
         HDC hdcStatic = (HDC)wParam;
@@ -258,7 +258,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_CTLCOLORBTN:
         return (LRESULT)hBrushBg;
 
-    // Obs≥uga zdarzeÒ z suwakÛw
+    // Obs≈Çuga zdarze≈Ñ z suwak√≥w
     case WM_HSCROLL:
         if ((HWND)lParam == hSliderSat) {
             int pos = SendMessage(hSliderSat, TBM_GETPOS, 0, 0);
@@ -274,7 +274,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         }
         break;
 
-    // Obs≥uga klikniÍÊ przyciskÛw
+    // Obs≈Çuga klikniƒôƒá przycisk√≥w
     case WM_COMMAND:
         if (LOWORD(wParam) == ID_BTN_LOAD) {
             if (LoadImageFile(hWnd)) { InvalidateRect(hWnd, NULL, TRUE); EnableWindow(hBtnSave, TRUE); }
@@ -291,16 +291,16 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         RECT rcClient;
         GetClientRect(hWnd, &rcClient);
 
-        // WysokoúÊ panelu sterowania
+        // Wysoko≈õƒá panelu sterowania
         int topBarHeight = 180;
         RECT rcImages = { 0, topBarHeight, rcClient.right, rcClient.bottom };
 
-        // Ciemne t≥o dla zdjÍÊ
+        // Ciemne t≈Ço dla zdjƒôƒá
         HBRUSH hDarkBrush = CreateSolidBrush(RGB(50, 50, 50));
         FillRect(hdc, &rcImages, hDarkBrush);
         DeleteObject(hDarkBrush);
 
-        // Linia oddzielajπca
+        // Linia oddzielajƒÖca
         HPEN hPenSeparator = CreatePen(PS_SOLID, 1, RGB(200, 200, 200));
         HGDIOBJ oldPen = SelectObject(hdc, hPenSeparator);
         MoveToEx(hdc, 0, topBarHeight, NULL);
@@ -308,10 +308,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         SelectObject(hdc, oldPen);
         DeleteObject(hPenSeparator);
 
-        // Wyúwietlanie obrazÛw (jeúli sπ za≥adowane)
+        // Wy≈õwietlanie obraz√≥w (je≈õli sƒÖ za≈Çadowane)
         if (hBitmapOriginal && hBitmapProcessed)
         {
-            // Logika skalowania i centrowania dwÛch obrazÛw obok siebie
+            // Logika skalowania i centrowania dw√≥ch obraz√≥w obok siebie
             int margin = 20;
             int spacing = 10;
             int availW = rcClient.right - (2 * margin) - spacing;
@@ -329,14 +329,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 int drawW = (int)(imgWidth * ratio);
                 int drawH = (int)(imgHeight * ratio);
 
-                // Rysowanie Lewej Strony (Orygina≥)
+                // Rysowanie Lewej Strony (Orygina≈Ç)
                 int lx = margin + (singleW - drawW) / 2;
                 int ly = topBarHeight + margin + (availH - drawH) / 2;
 
                 SetBkMode(hdc, TRANSPARENT);
                 SetTextColor(hdc, RGB(200, 200, 200));
                 SelectObject(hdc, hFontBold);
-                TextOut(hdc, lx, ly - 25, L"ORYGINA£", 8);
+                TextOut(hdc, lx, ly - 25, L"ORYGINA≈Å", 8);
 
                 HBITMAP hOld = (HBITMAP)SelectObject(hMemDC, hBitmapOriginal);
                 StretchBlt(hdc, lx, ly, drawW, drawH, hMemDC, 0, 0, imgWidth, imgHeight, SRCCOPY);
@@ -366,7 +366,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             SetBkMode(hdc, TRANSPARENT);
             SetTextColor(hdc, RGB(100, 100, 100));
             SelectObject(hdc, hFontBold);
-            const wchar_t* msg = L"Wczytaj obraz, aby rozpoczπÊ edycjÍ...";
+            const wchar_t* msg = L"Wczytaj obraz, aby rozpoczƒÖƒá edycjƒô...";
             TextOut(hdc, rcClient.right / 2 - 150, topBarHeight + 100, msg, wcslen(msg));
         }
 
@@ -393,7 +393,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 }
 
 // Procedura:    LoadImageFile
-// Opis:         Otwiera okno dialogowe wyboru pliku i wczytuje obraz przy uøyciu GDI+.
+// Opis:         Otwiera okno dialogowe wyboru pliku i wczytuje obraz przy u≈ºyciu GDI+.
 //               Konwertuje obraz do formatu HBITMAP (DIB Section).
 
 bool LoadImageFile(HWND hWnd) {
@@ -463,33 +463,33 @@ bool SaveImageFile(HWND hWnd) {
     if (GetSaveFileName(&ofn)) {
         std::wstring wsFile(szFile);
 
-        // Konwersja na ma≥e litery dla ≥atwiejszego sprawdzania
+        // Konwersja na ma≈Çe litery dla ≈Çatwiejszego sprawdzania
         std::wstring wsCheck = wsFile;
         std::transform(wsCheck.begin(), wsCheck.end(), wsCheck.begin(), ::tolower);
 
         CLSID encoderClsid;
         bool formatSelected = false;
 
-        // KROK 1: Sprawdzenie, co uøytkownik wpisa≥ rÍcznie
+        // KROK 1: Sprawdzenie, co u≈ºytkownik wpisa≈Ç rƒôcznie
 
-        // Czy wpisa≥ .png?
+        // Czy wpisa≈Ç .png?
         if (wsCheck.length() >= 4 && wsCheck.substr(wsCheck.length() - 4) == L".png") {
             GetEncoderClsid(L"image/png", &encoderClsid);
             formatSelected = true;
         }
-        // Czy wpisa≥ .bmp?
+        // Czy wpisa≈Ç .bmp?
         else if (wsCheck.length() >= 4 && wsCheck.substr(wsCheck.length() - 4) == L".bmp") {
             GetEncoderClsid(L"image/bmp", &encoderClsid);
             formatSelected = true;
         }
-        // Czy wpisa≥ .jpg lub .jpeg?
+        // Czy wpisa≈Ç .jpg lub .jpeg?
         else if ((wsCheck.length() >= 4 && wsCheck.substr(wsCheck.length() - 4) == L".jpg") ||
             (wsCheck.length() >= 5 && wsCheck.substr(wsCheck.length() - 5) == L".jpeg")) {
             GetEncoderClsid(L"image/jpeg", &encoderClsid);
             formatSelected = true;
         }
 
-        // KROK 2: Jeúli nie wpisa≥ rozszerzenia, uøyj wyboru z listy
+        // KROK 2: Je≈õli nie wpisa≈Ç rozszerzenia, u≈ºyj wyboru z listy
         if (!formatSelected) {
             if (ofn.nFilterIndex == 2) { // Wybrano PNG z listy
                 wsFile += L".png";
@@ -499,7 +499,7 @@ bool SaveImageFile(HWND hWnd) {
                 wsFile += L".bmp";
                 GetEncoderClsid(L"image/bmp", &encoderClsid);
             }
-            else { // Domyúlnie lub wybrano JPEG
+            else { // Domy≈õlnie lub wybrano JPEG
                 wsFile += L".jpg";
                 GetEncoderClsid(L"image/jpeg", &encoderClsid);
             }
@@ -515,10 +515,10 @@ bool SaveImageFile(HWND hWnd) {
 }
 
 // Procedura:    ProcessImage
-// Opis:         Kluczowa funkcja sterujπca przetwarzaniem.
+// Opis:         Kluczowa funkcja sterujƒÖca przetwarzaniem.
 //               1. Pobiera parametry z GUI.
-//               2. £aduje odpowiedniπ DLL (ASM lub C++).
-//               3. Dzieli obraz na pasy i uruchamia wπtki.
+//               2. ≈Åaduje odpowiedniƒÖ DLL (ASM lub C++).
+//               3. Dzieli obraz na pasy i uruchamia wƒÖtki.
 //               4. Mierzy czas i aktualizuje wynik na ekranie.
 
 void ProcessImage(HWND hWnd) {
@@ -528,7 +528,7 @@ void ProcessImage(HWND hWnd) {
     float saturation = SendMessage(hSliderSat, TBM_GETPOS, 0, 0) / 100.0f;
     int threadsN = (int)SendMessage(hSliderThread, TBM_GETPOS, 0, 0);
 
-    // Zabezpieczenie zakresu wπtkÛw
+    // Zabezpieczenie zakresu wƒÖtk√≥w
     if (threadsN < 1) threadsN = 1;
     if (threadsN > 64) threadsN = 64;
 
@@ -542,7 +542,7 @@ void ProcessImage(HWND hWnd) {
     bmi.bmiHeader.biPlanes = 1; bmi.bmiHeader.biBitCount = 24; bmi.bmiHeader.biCompression = BI_RGB;
     GetDIBits(hdc, hBitmapOriginal, 0, bm.bmHeight, imgData.data(), &bmi, DIB_RGB_COLORS);
 
-    // Dynamiczne ≥adowanie biblioteki DLL
+    // Dynamiczne ≈Çadowanie biblioteki DLL
     HMODULE hLib = LoadLibrary(useAsm ? L"SaturationAsm.dll" : L"SaturationCpp.dll");
     if (!hLib) { ReleaseDC(hWnd, hdc); return; }
     ChangeSaturationFunc proc = (ChangeSaturationFunc)GetProcAddress(hLib, "ChangeSaturation");
@@ -551,7 +551,7 @@ void ProcessImage(HWND hWnd) {
     LARGE_INTEGER freq, start, end;
     QueryPerformanceFrequency(&freq); QueryPerformanceCounter(&start);
 
-    // Uruchomienie wπtkÛw
+    // Uruchomienie wƒÖtk√≥w
     std::vector<std::thread> ths;
     int rowsPerTh = bm.bmHeight / threadsN;
     int rem = bm.bmHeight % threadsN;
@@ -562,14 +562,14 @@ void ProcessImage(HWND hWnd) {
         ths.emplace_back(proc, imgData.data() + (currY * stride), bm.bmWidth, r, stride, saturation);
         currY += r;
     }
-    // Oczekiwanie na zakoÒczenie wπtkÛw
+    // Oczekiwanie na zako≈Ñczenie wƒÖtk√≥w
     for (auto& t : ths) t.join();
 
     // Pomiar czasu (Stop)
     QueryPerformanceCounter(&end);
     FreeLibrary(hLib);
 
-    // Wyúwietlenie wyniku czasowego
+    // Wy≈õwietlenie wyniku czasowego
     double ms = (double)(end.QuadPart - start.QuadPart) * 1000.0 / freq.QuadPart;
     wchar_t buf[100];
     swprintf_s(buf, L"Czas (%d w., %s): %.3f ms",
